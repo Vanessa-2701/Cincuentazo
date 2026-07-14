@@ -22,7 +22,7 @@ public class Jugador {
     /**
      * Puntaje actual del jugador.
      */
-    private int puntaje;
+
 
     /**
      * Indica si el jugador ha sido eliminado.
@@ -37,7 +37,6 @@ public class Jugador {
     public Jugador(String nombre) {
         this.nombre = nombre;
         this.mano = new ArrayList<>();
-        this.puntaje = 0;
         this.eliminado = false;
     }
 
@@ -95,23 +94,8 @@ public class Jugador {
         this.mano = mano;
     }
 
-    /**
-     * Obtiene el puntaje del jugador.
-     *
-     * @return puntaje.
-     */
-    public int getPuntaje() {
-        return puntaje;
-    }
 
-    /**
-     * Modifica el puntaje.
-     *
-     * @param puntaje nuevo puntaje.
-     */
-    public void setPuntaje(int puntaje) {
-        this.puntaje = puntaje;
-    }
+
 
     /**
      * Indica si el jugador está eliminado.
@@ -134,6 +118,15 @@ public class Jugador {
     @Override
     public String toString() {
         return nombre;
+    }
+
+    public Carta jugarCarta(int posicion) {
+        return mano.remove(posicion);
+    }
+
+    public boolean tieneCartas() {
+        return !mano.isEmpty();
+
     }
 
 }

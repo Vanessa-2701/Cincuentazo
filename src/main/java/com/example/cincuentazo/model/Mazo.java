@@ -102,4 +102,16 @@ public class Mazo {
         this.cartas = cartas;
     }
 
+    public void agregarCarta(Carta carta){
+
+        cartas.add(carta);
+
+    }
+
+    public void agregarCartas(ArrayList<Carta> cartasNuevas){
+
+        cartas.addAll(cartasNuevas);
+
+    }
+
 }

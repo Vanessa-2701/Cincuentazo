@@ -1,13 +1,10 @@
 package com.example.cincuentazo;
 
 import com.example.cincuentazo.model.Carta;
-import com.example.cincuentazo.model.Mazo;
 import com.example.cincuentazo.model.Juego;
 import com.example.cincuentazo.model.Jugador;
-import com.example.cincuentazo.model.Carta;
 
 public class Main {
-
 
     public static void main(String[] args) {
 
@@ -19,6 +16,12 @@ public class Main {
         juego.agregarJugador(new Jugador("CPU 3"));
 
         juego.repartirInicial();
+        juego.iniciarMesa();
+
+        System.out.println("==================================");
+        System.out.println("SUMA INICIAL: " + juego.getSumaMesa());
+        System.out.println("CARTA EN MESA: " + juego.getMesa().getUltimaCarta());
+        System.out.println("==================================");
 
         for (Jugador jugador : juego.getJugadores()) {
 
@@ -30,7 +33,7 @@ public class Main {
 
             }
 
-            System.out.println("----------------------");
+            System.out.println("--------------------------");
 
         }
 

@@ -15,10 +15,16 @@ public class Mesa {
     private ArrayList<Carta> cartasMesa;
 
     /**
+     * Última carta jugada en la mesa.
+     */
+    private Carta ultimaCarta;
+
+    /**
      * Constructor.
      */
     public Mesa() {
         cartasMesa = new ArrayList<>();
+        ultimaCarta = null;
     }
 
     /**
@@ -28,6 +34,7 @@ public class Mesa {
      */
     public void agregarCarta(Carta carta) {
         cartasMesa.add(carta);
+        ultimaCarta = carta;
     }
 
     /**
@@ -35,6 +42,7 @@ public class Mesa {
      */
     public void limpiarMesa() {
         cartasMesa.clear();
+        ultimaCarta = null;
     }
 
     /**
@@ -62,6 +70,24 @@ public class Mesa {
      */
     public int cantidadCartas() {
         return cartasMesa.size();
+    }
+
+    /**
+     * Obtiene la última carta jugada.
+     *
+     * @return última carta.
+     */
+    public Carta getUltimaCarta() {
+        return ultimaCarta;
+    }
+
+    /**
+     * Modifica la última carta jugada.
+     *
+     * @param ultimaCarta nueva última carta.
+     */
+    public void setUltimaCarta(Carta ultimaCarta) {
+        this.ultimaCarta = ultimaCarta;
     }
 
 }

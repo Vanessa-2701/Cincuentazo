@@ -7,7 +7,7 @@ package com.example.cincuentazo.model.enums;
  */
 public enum ValorCarta {
 
-    AS,
+    A,
     DOS,
     TRES,
     CUATRO,
