@@ -1,2 +1,4 @@
-package com.example.cincuentazo.thread;public class AnimacionThread {
+package com.example.cincuentazo.thread;
+
+public class AnimacionThread {
 }

@@ -1,2 +1,4 @@
-package com.example.cincuentazo.controller;public class InicioController {
+package com.example.cincuentazo.controller;
+
+public class InicioController {
 }

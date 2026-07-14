@@ -1,2 +1,4 @@
-package com.example.cincuentazo.controller;public class JuegoController {
+package com.example.cincuentazo.controller;
+
+public class JuegoController {
 }

@@ -1,2 +1,4 @@
-package com.example.cincuentazo.thread;public class TurnoMaquinaThread {
+package com.example.cincuentazo.thread;
+
+public class TurnoMaquinaThread {
 }

@@ -1,2 +1,4 @@
-package com.example.cincuentazo.exception;public class NoHayJugadasException {
+package com.example.cincuentazo.exception;
+
+public class NoHayJugadasException {
 }

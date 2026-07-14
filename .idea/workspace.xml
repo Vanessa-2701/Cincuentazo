@@ -4,11 +4,41 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="17480d6e-c81a-4cf3-ba76-0dbaee99fabe" name="Changes" comment="" />
+    <list default="true" id="17480d6e-c81a-4cf3-ba76-0dbaee99fabe" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/cincuentazo/model/enums/EstadoJugador.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/cincuentazo/model/enums/Palo.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/cincuentazo/model/enums/TipoJugador.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/cincuentazo/model/enums/ValorCarta.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cincuentazo/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cincuentazo/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cincuentazo/controller/InicioController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cincuentazo/controller/InicioController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cincuentazo/controller/JuegoController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cincuentazo/controller/JuegoController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cincuentazo/exception/CartaInvalidaException.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cincuentazo/exception/CartaInvalidaException.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cincuentazo/exception/NoHayJugadasException.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cincuentazo/exception/NoHayJugadasException.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cincuentazo/model/Carta.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cincuentazo/model/Carta.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cincuentazo/model/Juego.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cincuentazo/model/Juego.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cincuentazo/model/Jugador.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cincuentazo/model/Jugador.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cincuentazo/model/Mazo.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cincuentazo/model/Mazo.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cincuentazo/model/Mesa.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cincuentazo/model/Mesa.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cincuentazo/thread/AnimacionThread.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cincuentazo/thread/AnimacionThread.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/cincuentazo/thread/TurnoMaquinaThread.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/cincuentazo/thread/TurnoMaquinaThread.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/view/inicio.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/view/inicio.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/view/juego.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/view/juego.fxml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="FxmlFile" />
+        <option value="Class" />
+        <option value="Enum" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -20,9 +50,9 @@
       </MavenGeneralSettings>
     </option>
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 8
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 8
+}</component>
   <component name="ProjectId" id="3GV2KjDAEQJcPnb9MW3XFyjKgOW" />
   <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
   <component name="ProjectViewState">
@@ -31,10 +61,16 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "Application.Main.executor": "Run",
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "master",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "vue.rearranger.settings.migration": "true"
   }
@@ -47,7 +83,8 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1784042357299</updated>
-      <workItem from="1784042358410" duration="5000" />
+      <workItem from="1784042358410" duration="3517000" />
+      <workItem from="1784055446125" duration="3377000" />
     </task>
     <servers />
   </component>
