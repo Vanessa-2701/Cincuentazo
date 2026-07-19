@@ -1,41 +1,38 @@
 package com.example.cincuentazo;
 
-import com.example.cincuentazo.model.Carta;
-import com.example.cincuentazo.model.Juego;
-import com.example.cincuentazo.model.Jugador;
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
 
-public class Main {
+/**
+ * Clase principal del juego.
+ *
+ * @author Leidy Vanessa Ruano
+ */
+public class Main extends Application {
+
+    @Override
+    public void start(Stage stage) throws Exception {
+
+        FXMLLoader fxmlLoader = new FXMLLoader(
+                Main.class.getResource("/view/inicio.fxml"));
+
+        Parent root = fxmlLoader.load();
+
+        Scene scene = new Scene(root, 500, 660);
+
+        stage.setTitle("Cincuentazo");
+        stage.setScene(scene);
+        stage.setResizable(false);
+        stage.show();
+
+    }
 
     public static void main(String[] args) {
 
-        Juego juego = new Juego();
-
-        juego.agregarJugador(new Jugador("Leidy"));
-        juego.agregarJugador(new Jugador("CPU 1"));
-        juego.agregarJugador(new Jugador("CPU 2"));
-        juego.agregarJugador(new Jugador("CPU 3"));
-
-        juego.repartirInicial();
-        juego.iniciarMesa();
-
-        System.out.println("==================================");
-        System.out.println("SUMA INICIAL: " + juego.getSumaMesa());
-        System.out.println("CARTA EN MESA: " + juego.getMesa().getUltimaCarta());
-        System.out.println("==================================");
-
-        for (Jugador jugador : juego.getJugadores()) {
-
-            System.out.println(jugador.getNombre());
-
-            for (Carta carta : jugador.getMano()) {
-
-                System.out.println(carta);
-
-            }
-
-            System.out.println("--------------------------");
-
-        }
+        launch();
 
     }
 

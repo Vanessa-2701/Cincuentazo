@@ -2,6 +2,9 @@ package com.example.cincuentazo.model;
 
 import java.util.ArrayList;
 import com.example.cincuentazo.exception.NoHayJugadasException;
+import com.example.cincuentazo.exception.MazoVacioException;
+import com.example.cincuentazo.exception.EstadoJuegoException;
+
 
 
 
@@ -100,9 +103,9 @@ public class Juego {
 
     /**
      * Calcula el valor de la primera carta de la mesa.
-     *
+     * <p>
      * Regla del enunciado:
-     *
+     * <p>
      * 2-8 y 10 -> su valor
      * 9 -> 0
      * J,Q,K -> -10
@@ -164,6 +167,13 @@ public class Juego {
      */
     public Jugador getJugadorActual() {
 
+        if (jugadores.isEmpty()) {
+
+            throw new EstadoJuegoException(
+                    "No existen jugadores en la partida.");
+
+        }
+
         return jugadores.get(turnoActual);
 
     }
@@ -173,13 +183,19 @@ public class Juego {
      */
     public void siguienteTurno() {
 
-        turnoActual++;
-
-        if (turnoActual >= jugadores.size()) {
-
-            turnoActual = 0;
-
+        if (verificarFinJuego()) {
+            return;
         }
+
+        do {
+
+            turnoActual++;
+
+            if (turnoActual >= jugadores.size()) {
+                turnoActual = 0;
+            }
+
+        } while (jugadores.get(turnoActual).isEliminado());
 
     }
 
@@ -189,7 +205,8 @@ public class Juego {
      * @param posicion posición de la carta en la mano.
      * @return true si la jugada fue válida.
      */
-    public boolean jugarCarta(int posicion) throws NoHayJugadasException{
+    public boolean jugarCarta(int posicion)
+            throws NoHayJugadasException, MazoVacioException {
 
         Jugador jugador = getJugadorActual();
 
@@ -210,11 +227,8 @@ public class Juego {
 
         mesa.agregarCarta(carta);
 
-        if (mazo.cantidadCartas() > 0) {
-
-            jugador.agregarCarta(mazo.repartirCarta());
-
-        }
+        // Reparte una nueva carta
+        repartirCarta(jugador);
 
         return true;
 
@@ -308,13 +322,23 @@ public class Juego {
      *
      * @param jugador jugador.
      */
-    public void repartirCarta(Jugador jugador) {
+    public void repartirCarta(Jugador jugador)
+            throws MazoVacioException {
 
-        if (mazo.cantidadCartas() > 0) {
+        if (mazo.cantidadCartas() == 0) {
 
-            jugador.agregarCarta(mazo.repartirCarta());
+            reciclarMazo();
 
         }
+
+        if (mazo.cantidadCartas() == 0) {
+
+            throw new MazoVacioException(
+                    "No hay cartas disponibles en el mazo.");
+
+        }
+
+        jugador.agregarCarta(mazo.repartirCarta());
 
     }
 
@@ -324,6 +348,10 @@ public class Juego {
      * @param jugador jugador eliminado.
      */
     public void eliminarJugador(Jugador jugador) {
+
+        if (jugador.isEliminado()) {
+            return;
+        }
 
         jugador.setEliminado(true);
 
@@ -347,6 +375,11 @@ public class Juego {
             return;
 
         }
+
+        System.out.println("================================");
+        System.out.println("RECICLANDO MAZO...");
+        System.out.println("================================");
+
 
         ArrayList<Carta> cartasMesa = mesa.getCartasMesa();
 
@@ -412,20 +445,15 @@ public class Juego {
 
     }
 
-    /**
-     * Verifica si el jugador actual puede realizar una jugada.
-     */
-    public void verificarTurno() {
+
+    public boolean verificarTurno() {
 
         Jugador jugador = getJugadorActual();
 
-        if (!hayCartaValida(jugador)) {
-
-            eliminarJugador(jugador);
-
-        }
+        return hayCartaValida(jugador);
 
     }
+
 
 
 

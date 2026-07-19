@@ -1,14 +1,250 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.control.Separator?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
+<BorderPane xmlns="http://javafx.com/javafx/17"
             xmlns:fx="http://javafx.com/fxml"
-            fx:controller="view.Juego"
-            prefHeight="400.0" prefWidth="600.0">
+            fx:controller="com.example.cincuentazo.controller.JuegoController"
+            stylesheets="@style.css">
 
-</AnchorPane>
+    <!-- ===================== CABECERA ===================== -->
+
+    <top>
+
+        <VBox alignment="CENTER" spacing="8">
+
+            <padding>
+                <Insets top="10" bottom="10"/>
+            </padding>
+
+            <Label text="♠ CINCUENTAZO ♥"
+                   styleClass="titulo"/>
+
+            <Label fx:id="lblSuma"
+                   text="SUMA ACTUAL: 0"
+                   styleClass="tituloMesa"/>
+
+        </VBox>
+
+    </top>
+
+    <!-- ===================== CENTRO ===================== -->
+
+    <center>
+
+        <VBox alignment="CENTER"
+              spacing="15">
+
+            <!-- Carta sobre la mesa -->
+
+            <Label text="ÚLTIMA CARTA"
+                   styleClass="tituloMesa"/>
+
+            <StackPane fx:id="cartaMesa"
+                       styleClass="carta">
+
+                <Rectangle width="75"
+                           height="110"
+                           arcWidth="12"
+                           arcHeight="12"
+                           visible="false"/>
+
+                <VBox alignment="CENTER"
+                      spacing="3">
+
+                    <Label fx:id="lblValorMesa"
+                           text="A"
+                           styleClass="valorCarta"/>
+
+                    <Label fx:id="lblPaloMesa"
+                           text="♠"
+                           styleClass="paloCarta"/>
+
+                </VBox>
+
+            </StackPane>
+
+            <Separator prefWidth="420"/>
+
+            <!-- CPUs -->
+
+            <HBox alignment="CENTER"
+                  spacing="35">
+
+                <VBox fx:id="cartaCPU1"
+                      alignment="CENTER"
+                      spacing="5">
+
+
+                    <Label text="CPU 1"
+                           styleClass="tituloMesa"/>
+
+                    <HBox spacing="4">
+
+                        <StackPane styleClass="cartaCPU"/>
+                        <StackPane styleClass="cartaCPU"/>
+                        <StackPane styleClass="cartaCPU"/>
+                        <StackPane styleClass="cartaCPU"/>
+
+                    </HBox>
+
+                </VBox>
+
+
+                <VBox fx:id="cartaCPU2"
+                      alignment="CENTER"
+                      spacing="5">
+
+                    <Label text="CPU 2"
+                           styleClass="tituloMesa"/>
+
+                    <HBox spacing="4">
+
+                        <StackPane styleClass="cartaCPU"/>
+                        <StackPane styleClass="cartaCPU"/>
+                        <StackPane styleClass="cartaCPU"/>
+                        <StackPane styleClass="cartaCPU"/>
+
+                    </HBox>
+
+                </VBox>
+
+
+                <VBox fx:id="cartaCPU3"
+                      alignment="CENTER"
+                      spacing="5">
+
+                    <Label text="CPU 3"
+                           styleClass="tituloMesa"/>
+
+                    <HBox spacing="4">
+
+                        <StackPane styleClass="cartaCPU"/>
+                        <StackPane styleClass="cartaCPU"/>
+                        <StackPane styleClass="cartaCPU"/>
+                        <StackPane styleClass="cartaCPU"/>
+
+                    </HBox>
+
+                </VBox>
+
+            </HBox>
+
+            <Separator prefWidth="420"/>
+
+            <Label text="TU MANO"
+                   styleClass="tituloMesa"/>
+
+            <HBox alignment="CENTER"
+                  spacing="15">
+
+                <!-- Carta 1 -->
+
+                <StackPane fx:id="carta1"
+                           onMouseClicked="#jugarCarta1"
+                           styleClass="carta">
+
+                    <VBox alignment="CENTER">
+
+                        <Label fx:id="lblValor1"
+                               text="A"
+                               styleClass="valorCarta"/>
+
+                        <Label fx:id="lblPalo1"
+                               text="♠"
+                               styleClass="paloCarta"/>
+
+                    </VBox>
+
+                </StackPane>
+
+                <!-- Carta 2 -->
+
+                <StackPane fx:id="carta2"
+                           onMouseClicked="#jugarCarta2"
+                           styleClass="carta">
+
+                    <VBox alignment="CENTER">
+
+                        <Label fx:id="lblValor2"
+                               text="K"
+                               styleClass="valorCarta"/>
+
+                        <Label fx:id="lblPalo2"
+                               text="♥"
+                               styleClass="paloCarta"/>
+
+                    </VBox>
+
+                </StackPane>
+
+                <!-- Carta 3 -->
+
+                <StackPane fx:id="carta3"
+                           onMouseClicked="#jugarCarta3"
+                           styleClass="carta">
+
+                    <VBox alignment="CENTER">
+
+                        <Label fx:id="lblValor3"
+                               text="7"
+                               styleClass="valorCarta"/>
+
+                        <Label fx:id="lblPalo3"
+                               text="♦"
+                               styleClass="paloCarta"/>
+
+                    </VBox>
+
+                </StackPane>
+
+                <!-- Carta 4 -->
+
+                <StackPane fx:id="carta4"
+                           onMouseClicked="#jugarCarta4"
+                           styleClass="carta">
+
+                    <VBox alignment="CENTER">
+
+                        <Label fx:id="lblValor4"
+                               text="5"
+                               styleClass="valorCarta"/>
+
+                        <Label fx:id="lblPalo4"
+                               text="♣"
+                               styleClass="paloCarta"/>
+
+                    </VBox>
+
+                </StackPane>
+
+            </HBox>
+
+        </VBox>
+
+    </center>
+
+    <!-- ===================== PIE ===================== -->
+
+    <bottom>
+
+        <HBox alignment="CENTER_RIGHT">
+
+            <padding>
+                <Insets top="10" right="20" bottom="15"/>
+            </padding>
+
+            <Label fx:id="lblTurno"
+                   text="Turno: Jugador"
+                   styleClass="tituloMesa"/>
+
+        </HBox>
+
+    </bottom>
+
+</BorderPane>

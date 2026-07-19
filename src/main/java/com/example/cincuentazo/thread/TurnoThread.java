@@ -1,4 +1,4 @@
 package com.example.cincuentazo.thread;
 
-public class AnimacionThread {
+public class TurnoThread {
 }
