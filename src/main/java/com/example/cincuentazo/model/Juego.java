@@ -13,6 +13,7 @@ import com.example.cincuentazo.exception.EstadoJuegoException;
  *
  * @author Leidy Vanessa Ruano
  */
+
 public class Juego {
 
     /**
@@ -21,7 +22,8 @@ public class Juego {
     private Mazo mazo;
 
     /**
-     * Mesa del juego.
+     * Mesa del juego. Representa el área donde se colocan las cartas
+     * jugadas por los participantes.
      */
     private Mesa mesa;
 
@@ -32,6 +34,7 @@ public class Juego {
 
     /**
      * Índice del jugador cuyo turno está activo.
+     * Apunta a la posición dentro del ArrayList de jugadores.
      */
     private int turnoActual;
 
@@ -325,12 +328,13 @@ public class Juego {
     public void repartirCarta(Jugador jugador)
             throws MazoVacioException {
 
+        // Si el mazo está vacío, intenta reciclar
         if (mazo.cantidadCartas() == 0) {
 
             reciclarMazo();
-
         }
 
+// Si sigue vacío, lanza excepción
         if (mazo.cantidadCartas() == 0) {
 
             throw new MazoVacioException(

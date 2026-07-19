@@ -5,6 +5,8 @@ package com.example.cincuentazo.exception;
  *
  * @author Leidy Vanessa Ruano
  */
+
+
 public class EstadoJuegoException extends RuntimeException {
 
     public EstadoJuegoException(String mensaje) {

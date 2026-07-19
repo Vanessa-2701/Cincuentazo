@@ -5,6 +5,8 @@ package com.example.cincuentazo.exception;
  *
  * @author Leidy Vanessa Ruano
  */
+
+
 public class MazoVacioException extends Exception {
 
     public MazoVacioException(String mensaje) {

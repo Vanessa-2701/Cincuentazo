@@ -6,6 +6,8 @@ package com.example.cincuentazo.exception;
  *
  * @author Leidy Vanessa Ruano
  */
+
+
 public class NoHayJugadasException extends Exception {
 
     public NoHayJugadasException(String mensaje) {

@@ -13,6 +13,11 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleGroup;
 import javafx.stage.Stage;
 
+/**
+ * Controlador ´para la vista inicial
+ * Esta clase maneja la interaccion del usuario en la ppantalla
+ */
+
 public class InicioController {
 
     @FXML
@@ -30,6 +35,11 @@ public class InicioController {
     @FXML
     private RadioButton rb3;
 
+
+    /**
+     * Este método se ejecuta cuando el jugador hace clic en el botón de inicio.
+     *
+     */
     @FXML
     public void iniciarJuego(ActionEvent event) throws IOException {
 

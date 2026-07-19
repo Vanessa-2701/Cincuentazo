@@ -30,9 +30,9 @@ public class JuegoController {
 
     private boolean juegoTerminado = false;
 
-    /*=========================
-      Información del juego
-     =========================*/
+
+      //Información del juego
+
 
     @FXML
     private Label lblSuma;
@@ -40,9 +40,9 @@ public class JuegoController {
     @FXML
     private Label lblTurno;
 
-    /*=========================
-      Contenedores CPU
-     =========================*/
+
+     // Contenedores CPU
+
 
     @FXML
     private VBox cartaCPU1;
@@ -512,6 +512,7 @@ public class JuegoController {
             System.out.println("Turno de: Jugador");
             System.out.println("Jugador intenta jugar la carta " + posicion);
 
+// Intenta jugar la carta (puede lanzar excepciones)
             juego.jugarCarta(posicion);
 
             System.out.println("Jugador jugó correctamente.");
@@ -541,6 +542,7 @@ public class JuegoController {
         }
         catch ( MazoVacioException e) {
 
+// Se captura cuando no hay cartas disponibles
             System.out.println(e.getMessage());
 
         }
